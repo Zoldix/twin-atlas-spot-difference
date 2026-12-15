@@ -1,0 +1,196 @@
+/* The Twin Atlas — ink, parchment and brass over a deep navy desk. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b3358, #141830 70%);
+  color: #f4ead5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 18px 8px; }
+
+/* ---------- HUD ---------- */
+#hud { display: flex; align-items: stretch; gap: 9px; }
+#brand { display: flex; align-items: center; gap: 11px; margin-right: auto; }
+#brand-mark {
+  font-size: 40px; line-height: 1; color: #ffd166;
+  text-shadow: 0 2px 10px rgba(255, 209, 102, 0.45);
+}
+#brand h1 { font-size: 27px; letter-spacing: 3px; color: #fff8e7; }
+#brand p { font-size: 12.5px; letter-spacing: 1.6px; color: #c9bfa5; text-transform: uppercase; }
+
+.chip {
+  background: linear-gradient(180deg, #2e3560, #232946);
+  border: 1px solid #4a5285; border-radius: 10px;
+  padding: 5px 13px; text-align: center; min-width: 86px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.chip span { font-size: 10px; letter-spacing: 2px; color: #9aa3c7; }
+.chip strong { font-size: 19px; color: #fff8e7; white-space: nowrap; }
+#chip-case strong { font-size: 15px; }
+.chip-remaining {
+  background: linear-gradient(180deg, #8a5a13, #6e470e);
+  border-color: #ffd166; min-width: 104px;
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+}
+.chip-remaining span { color: #ffe9a8; }
+.chip-remaining strong { font-size: 30px; line-height: 1; color: #ffd166; }
+#chip-time.danger strong { color: #ff6b6b; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+/* ---------- Briefing strip ---------- */
+#briefing {
+  display: flex; align-items: center; gap: 12px;
+  margin: 9px 0; padding: 7px 14px;
+  background: rgba(244, 234, 213, 0.08);
+  border: 1px solid rgba(244, 234, 213, 0.22); border-radius: 10px;
+}
+#brief-avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  font-size: 19px; font-weight: bold; color: #fff;
+  background: #c75146; border: 2px solid #ffd166;
+}
+#briefing p { font-size: 15.5px; font-style: italic; color: #efe6cf; }
+#brief-name { font-style: normal; color: #ffd166; }
+#progress-dots { margin-left: auto; display: flex; gap: 5px; flex: none; }
+.dot {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid #8a90b8; background: transparent;
+}
+.dot.found { background: #2a9d8f; border-color: #ffd166; }
+
+/* ---------- Twin panels ---------- */
+#stage { position: relative; }
+#play-screen { display: flex; gap: 14px; align-items: flex-start; justify-content: center; }
+.panel-wrap { flex: 1; max-width: 606px; }
+.panel-wrap figcaption {
+  font-size: 14px; letter-spacing: 0.6px; color: #c9bfa5;
+  padding: 0 2px 6px; display: flex; gap: 9px; align-items: center;
+}
+.panel-tag {
+  font-size: 11.5px; font-weight: bold; letter-spacing: 2px;
+  padding: 2.5px 10px; border-radius: 20px; color: #141830;
+}
+.tag-original { background: #8ecae6; }
+.tag-twin { background: #ffb703; }
+.panel-wrap canvas {
+  width: 100%; height: auto; display: block; cursor: crosshair;
+  border: 5px solid #6e470e; border-radius: 8px;
+  outline: 2px solid #ffd166; outline-offset: -9px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  background: #f4ead5;
+}
+#versus {
+  align-self: center; font-size: 34px; font-weight: bold; color: #ffd166;
+  width: 34px; text-align: center; flex: none;
+  text-shadow: 0 2px 12px rgba(255, 209, 102, 0.5);
+}
+
+/* ---------- Overlay screens: case map, feats ---------- */
+.overlay-screen {
+  background: linear-gradient(180deg, #262c52, #1c213f);
+  border: 1px solid #4a5285; border-radius: 14px;
+  padding: 13px 18px 11px;
+}
+.overlay-screen h2 { font-size: 25px; letter-spacing: 1px; color: #fff8e7; margin-bottom: 12px; }
+.overlay-screen h2 span { font-size: 15px; color: #c9bfa5; font-style: italic; letter-spacing: 0; }
+.overlay-screen h3 { font-size: 17px; color: #ffd166; margin-bottom: 8px; }
+.overlay-screen h3 span { color: #c9bfa5; font-size: 13px; }
+
+#case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.case-card {
+  text-align: left; cursor: pointer; color: #f4ead5;
+  background: #232946; border: 2px solid #4a5285; border-radius: 12px;
+  padding: 7px 10px 6px; font-family: inherit;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.case-card:hover { transform: translateY(-3px); border-color: #ffd166; }
+.case-card.current { border-color: #2a9d8f; }
+.case-card canvas { width: 100%; height: auto; border-radius: 7px; display: block; }
+.case-card h4 { font-size: 16px; margin-top: 5px; color: #fff8e7; }
+.case-card p { font-size: 12.5px; color: #c9bfa5; }
+.case-card .case-meta { display: flex; justify-content: space-between; margin-top: 4px; font-size: 13px; }
+.case-stars { color: #ffd166; letter-spacing: 2px; }
+
+#cast-row { display: flex; gap: 10px; margin-top: 10px; }
+.cast-card {
+  flex: 1; display: flex; gap: 10px; align-items: flex-start;
+  background: rgba(244, 234, 213, 0.07); border: 1px solid rgba(244, 234, 213, 0.2);
+  border-radius: 10px; padding: 9px 12px;
+}
+.cast-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-weight: bold; font-size: 18px;
+  color: #fff; border: 2px solid #ffd166;
+}
+.cast-card h5 { font-size: 15px; color: #fff8e7; }
+.cast-card em { font-size: 12px; color: #ffd166; display: block; }
+.cast-card p { font-size: 12.5px; color: #d8cfb4; font-style: italic; margin-top: 2px; }
+
+#feats-columns { display: grid; grid-template-columns: 1fr; gap: 14px; }
+#feat-list { grid-template-columns: repeat(3, 1fr); }
+#upgrade-list { grid-template-columns: repeat(4, 1fr); }
+#feat-list, #upgrade-list { list-style: none; display: grid; gap: 7px; }
+#feat-list li, #upgrade-list li {
+  display: flex; align-items: center; gap: 11px;
+  background: rgba(244, 234, 213, 0.06);
+  border: 1px solid rgba(244, 234, 213, 0.16);
+  border-radius: 9px; padding: 6px 10px; font-size: 13.5px;
+}
+#feat-list li.locked { opacity: 0.45; }
+.feat-medal { font-size: 19px; }
+#feat-list strong, #upgrade-list strong { color: #fff8e7; }
+#feat-list small, #upgrade-list small { display: block; color: #c9bfa5; font-size: 12.5px; }
+.upgrade-buy {
+  margin-left: auto; flex: none; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: bold;
+  background: #8a5a13; color: #ffe9a8; border: 1px solid #ffd166;
+  border-radius: 8px; padding: 6px 13px;
+}
+.upgrade-buy:disabled { opacity: 0.45; cursor: default; }
+.upgrade-buy.owned { background: #2a9d8f; color: #fff; border-color: #2a9d8f; }
+
+/* ---------- Result card & toast ---------- */
+#result-card {
+  position: absolute; inset: 0; margin: auto; width: 460px; height: fit-content;
+  background: linear-gradient(180deg, #fff8e7, #f4ead5); color: #2b2118;
+  border: 4px solid #8a5a13; border-radius: 16px; padding: 26px 30px;
+  text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); z-index: 5;
+}
+#result-title { font-size: 32px; }
+#result-stars { font-size: 44px; color: #e9a13b; letter-spacing: 8px; margin: 6px 0; }
+#result-detail { font-size: 16px; line-height: 1.5; }
+.result-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+.result-buttons button {
+  font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  background: #2e6f73; color: #fff; border: none; border-radius: 9px; padding: 10px 18px;
+}
+.result-buttons button:hover { background: #35909a; }
+
+#toast {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  background: #2a9d8f; color: #fff; font-size: 17px; font-weight: bold;
+  padding: 9px 22px; border-radius: 30px; z-index: 6;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); white-space: nowrap;
+}
+
+/* ---------- Controls ---------- */
+#controls { display: flex; align-items: center; gap: 9px; margin-top: 11px; flex-wrap: wrap; }
+#controls button {
+  font-family: inherit; font-size: 15.5px; cursor: pointer;
+  background: linear-gradient(180deg, #39406e, #2b3157); color: #fff8e7;
+  border: 1px solid #5a6296; border-radius: 9px; padding: 9px 16px;
+}
+#controls button:hover { border-color: #ffd166; }
+#btn-hint { background: linear-gradient(180deg, #8a5a13, #6e470e); border-color: #ffd166; }
+kbd {
+  background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom-width: 2.5px; border-radius: 4px; padding: 0 5px;
+  font-family: inherit; font-size: 12px;
+}
+#keys-help { margin-left: auto; font-size: 13px; color: #9aa3c7; }
